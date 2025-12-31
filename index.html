@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>FLASH¢ASH</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        darkMode: 'class', // Enable class-based dark mode
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+            },
+            colors: {
+              // Semantic Colors (Adapt to Light/Dark)
+              background: 'var(--bg-app)',
+              surface: 'var(--bg-surface)',
+              surfaceHighlight: 'var(--bg-surface-highlight)',
+              txt: 'var(--text-main)',
+              txtMuted: 'var(--text-muted)',
+              borderDim: 'var(--border-dim)',
+
+              // Dynamic Brand Colors
+              brand: 'rgb(var(--brand-rgb) / <alpha-value>)', 
+              brandhov: 'rgb(var(--brand-hov-rgb) / <alpha-value>)',
+              neon: '#00FF41', 
+            },
+            animation: {
+              'bounce-slow': 'bounce 3s infinite',
+              'fade-in': 'fadeIn 0.5s ease-out',
+              'slide-up': 'slideUp 0.3s ease-out',
+              'scale-in': 'scaleIn 0.2s ease-out',
+            },
+            keyframes: {
+              fadeIn: {
+                '0%': { opacity: '0' },
+                '100%': { opacity: '1' },
+              },
+              slideUp: {
+                '0%': { transform: 'translateY(100%)' },
+                '100%': { transform: 'translateY(0)' },
+              },
+              scaleIn: {
+                '0%': { transform: 'scale(0.9)', opacity: '0' },
+                '100%': { transform: 'scale(1)', opacity: '1' },
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      /* DARK MODE (DEFAULT) - Softer Android Style */
+      :root {
+        --bg-app: #121212;          /* Softer Black (Android Standard) */
+        --bg-surface: #1E1E1E;      /* Surface/Cards */
+        --bg-surface-highlight: #2C2C2C;
+        --text-main: #E2E2E2;       /* Off-white for better eye comfort */
+        --text-muted: #A0A0A0;
+        --border-dim: #2A2A2A;
+        
+        --brand-rgb: 255 230 0;      /* #FFE600 */
+        --brand-hov-rgb: 245 220 0;
+      }
+
+      /* LIGHT MODE OVERRIDES */
+      .light-mode {
+        --bg-app: #F0F2F5;          /* Light Gray */
+        --bg-surface: #FFFFFF;      /* Pure White */
+        --bg-surface-highlight: #F5F7FA;
+        --text-main: #111827;       /* Dark Gray Text */
+        --text-muted: #6B7280;
+        --border-dim: #E5E7EB;
+      }
+
+      /* Desktop Centering Logic */
+      body {
+        background-color: #000000; /* Desktop Background (Darker than app) */
+        color: var(--text-main);
+        transition: background-color 0.3s ease, color 0.3s ease;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        margin: 0;
+        font-family: 'Inter', sans-serif;
+      }
+      
+      #root {
+        width: 100%;
+        max-width: 28rem; /* max-w-md equivalent (448px) */
+        height: 100vh; /* App takes full height of container */
+        max-height: 100vh;
+        overflow: hidden;
+        position: relative;
+        background-color: var(--bg-app);
+      }
+
+      /* Scrollbar Hiding */
+      .no-scrollbar::-webkit-scrollbar {
+          display: none;
+      }
+      .no-scrollbar {
+          -ms-overflow-style: none;
+          scrollbar-width: none;
+      }
+
+      /* Custom Scrollbar for inner content if needed */
+      .custom-scrollbar::-webkit-scrollbar {
+          width: 4px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-track {
+          background: transparent;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb {
+          background-color: var(--border-dim);
+          border-radius: 20px;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.34.0",
+    "lucide-react": "https://esm.sh/lucide-react@^0.562.0",
+    "recharts": "https://esm.sh/recharts@^3.6.0",
+    "react-dom": "https://esm.sh/react-dom@^19.2.3"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

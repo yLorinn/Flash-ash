@@ -1,0 +1,8 @@
+{
+  "name": "FLASH¢ASH",
+  "description": "A premium, minimalist financial mentor and tracker with AI integration.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}
